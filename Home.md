@@ -91,6 +91,12 @@ printf("%d\n", myVariable);
 6
 6
 ```
+## Double Pointer
+Variabel pointer juga dapat menunjuk variabel pointer lainnya. Hal ini disebut dengan double pointer (pointer to pointer).  Kegunaan paling umum dari variabel double pointer adalah untuk membuat array dua dimensi secara dinamis.
+```
+int **doublePointer;
+```
+
 ## Pointer dan Array
 Array adalah kumpulan data yang disusun secara berurutan. Oleh karena itu, lamat-alamat memori tiap elemen array juga tersusun secara berurutan.
 Contoh dari penggunaan pointer pada variabel array `array` adalah sebagai berikut
@@ -272,3 +278,23 @@ int main (){
 5 4 3 2 1
 ```
 3. Mencari satu soal mengenai penerapan pointer 
+Apa output dari p1
+```
+#include <iostream>
+using namespace std;
+
+int main ()
+{
+  int firstvalue = 5, secondvalue = 15;
+  int * p1, * p2;
+
+  p1 = &firstvalue;  
+  p2 = &secondvalue; 
+  *p1 = 10;          
+  *p2 = *p1;         
+  p1 = p2;           
+  *p1 = 20;          
+  
+  cout << "firstvalue is " << firstvalue << '\n';
+  cout << "secondvalue is " << secondvalue << '\n';
+```
