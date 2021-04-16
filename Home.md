@@ -223,6 +223,7 @@ int arr[5] = {1,2,3,4,5,6}
 balik();
 ```
 3. Cari soal tentang penerapan pointer dan kerjakan !
+https://www.geeksforgeeks.org/c-language-2-gq/pointers-gq/ (No. 15)
 ## Jawaban
 1. Menukar nilai pada variabel `a` dan `b`
 ``
@@ -278,23 +279,34 @@ int main (){
 5 4 3 2 1
 ```
 3. Mencari satu soal mengenai penerapan pointer 
-Apa output dari p1
+What are the outputs>
 ```
-#include <iostream>
-using namespace std;
-
-int main ()
+#include<stdio.h>
+ 
+void swap (char *x, char *y)
 {
-  int firstvalue = 5, secondvalue = 15;
-  int * p1, * p2;
-
-  p1 = &firstvalue;  
-  p2 = &secondvalue; 
-  *p1 = 10;          
-  *p2 = *p1;         
-  p1 = p2;           
-  *p1 = 20;          
-  
-  cout << "firstvalue is " << firstvalue << '\n';
-  cout << "secondvalue is " << secondvalue << '\n';
+    char *t = x;
+    x = y;
+    y = t;
+}
+ 
+int main()
+{
+    char *x = "geeksquiz";
+    char *y = "geeksforgeeks";
+    char *t;
+    swap(x, y);
+    printf("(%s, %s)", x, y);
+    t = x;
+    x = y;
+    y = t;
+    printf("\n(%s, %s)", x, y);
+    return 0;
+}
 ```
+**Outputs**
+```
+geeksquiz, geeksforgeeks)
+(geeksforgeeks, geeksquiz)
+```
+Pada soal ini, fungsi `swap` menggunakan metode passing _pass by value_ sehingga nilai `x` dan `y` tidak tertukar.
