@@ -19,7 +19,16 @@ printf("%p\n", &myVariable);
 ## Pointer
 Pointer ditujukan kepada alamat memori (untuk menyimpan alamat memori). 
 ### Deklarasi Pointer
-Pointer dapat dideklarasikan sebagai berikut,
+Pointer dapat dideklarasikan dengan format sebagai berikut
+<br>
+`type *name;`
+Sehingga, penulisan pointer bisa berupa
+```c
+int * number;
+char * character;
+double * decimals;
+```
+Sebagai contoh untuk penempatan `*`, ialah
 ```c
 int *pointer;
 ```
